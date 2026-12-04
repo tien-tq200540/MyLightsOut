@@ -23,6 +23,15 @@ public class GridGenerator : MonoBehaviour
         lightArrs = new LightTrigger[rows, cols];
         lightStates = new int[rows, cols];
         GenerateGrid(rows, cols);
+
+        //random level
+        int randRow, randCol;
+        for (int i = 0; i < 10; i++)
+        {
+            randRow = Random.Range(0, rows);
+            randCol = Random.Range(0, cols);
+            this.Press(randRow, randCol);
+        }
     }
 
     protected virtual void GenerateGrid(int rows, int cols)
