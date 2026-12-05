@@ -30,16 +30,21 @@ public class GridGenerator : MonoBehaviour
             if (traces.Count == 0)
             {
                 Debug.Log("Empty traces");
+                return;
             }
             int index = 1;
-            var tempTraces = traces;
-            while (tempTraces.Count > 0)
+            
+            foreach (var step in traces)
             {
-                var top = tempTraces.Pop();
-                Debug.Log($"{index}. row = {top.Key} and col = {top.Value}");
+                Debug.Log($"{index}. row = {step.Key} and col = {step.Value}");
                 index++;
             }
         });
+    }
+
+    private void OnDisable()
+    {
+        testTrace.onClick.RemoveAllListeners();
     }
 
     private void Start()
