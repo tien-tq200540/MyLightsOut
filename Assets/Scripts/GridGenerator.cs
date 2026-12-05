@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GridGenerator : MonoBehaviour
 {
@@ -10,12 +12,34 @@ public class GridGenerator : MonoBehaviour
     [SerializeField] protected float cellWidth = 1f;
     [SerializeField] protected float spacing = 1.5f;
     [SerializeField] protected LightTrigger prefab;
+    protected Stack<KeyValuePair<int, int>> traces = new();
     protected LightTrigger[,] lightArrs;
     protected int[,] lightStates;
+    public Button testTrace;
 
     private void Awake()
     {
         Instance = this;
+    }
+
+    private void OnEnable()
+    {
+        testTrace.onClick.AddListener(() =>
+        {
+            Debug.ClearDeveloperConsole();
+            if (traces.Count == 0)
+            {
+                Debug.Log("Empty traces");
+            }
+            int index = 1;
+            var tempTraces = traces;
+            while (tempTraces.Count > 0)
+            {
+                var top = tempTraces.Pop();
+                Debug.Log($"{index}. row = {top.Key} and col = {top.Value}");
+                index++;
+            }
+        });
     }
 
     private void Start()
@@ -23,10 +47,11 @@ public class GridGenerator : MonoBehaviour
         lightArrs = new LightTrigger[rows, cols];
         lightStates = new int[rows, cols];
         GenerateGrid(rows, cols);
+        traces.Clear();
 
         //random level
         int randRow, randCol;
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 0; i++)
         {
             randRow = Random.Range(0, rows);
             randCol = Random.Range(0, cols);
@@ -79,5 +104,14 @@ public class GridGenerator : MonoBehaviour
             lightStates[rowIndex, colIndex + 1] = 1 - lightStates[rowIndex, colIndex + 1];
             lightArrs[rowIndex, colIndex + 1].TriggerLight();
         }
+
+        if (traces.Count > 0)
+        {
+            var top = traces.Peek();
+            if (top.Key == rowIndex && top.Value == colIndex)
+            {
+                traces.Pop();
+            } else traces.Push(new KeyValuePair<int, int>(rowIndex, colIndex));
+        } else traces.Push(new KeyValuePair<int, int>(rowIndex, colIndex));
     }
 }
