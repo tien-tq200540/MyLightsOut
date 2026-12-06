@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,7 +13,7 @@ public class GridGenerator : MonoBehaviour
     [SerializeField] protected float cellWidth = 1f;
     [SerializeField] protected float spacing = 1.5f;
     [SerializeField] protected LightTrigger prefab;
-    protected Stack<KeyValuePair<int, int>> traces = new();
+    protected HashSet<(int, int)> traces = new();
     protected LightTrigger[,] lightArrs;
     protected int[,] lightStates;
     public Button testTrace;
@@ -32,13 +33,11 @@ public class GridGenerator : MonoBehaviour
                 Debug.Log("Empty traces");
                 return;
             }
-            int index = 1;
-            
-            foreach (var step in traces)
-            {
-                Debug.Log($"{index}. row = {step.Key} and col = {step.Value}");
-                index++;
-            }
+            //foreach (var trace in traces)
+            //{
+            //    Debug.Log(trace);
+            //}
+            Debug.Log(traces.ElementAt(Random.Range(0, traces.Count)));
         });
     }
 
@@ -56,11 +55,11 @@ public class GridGenerator : MonoBehaviour
 
         //random level
         int randRow, randCol;
-        for (int i = 0; i < 0; i++)
+        for (int i = 0; i < 3; i++)
         {
             randRow = Random.Range(0, rows);
             randCol = Random.Range(0, cols);
-            this.Press(randRow, randCol);
+            Press(randRow, randCol);
         }
     }
 
@@ -112,11 +111,9 @@ public class GridGenerator : MonoBehaviour
 
         if (traces.Count > 0)
         {
-            var top = traces.Peek();
-            if (top.Key == rowIndex && top.Value == colIndex)
-            {
-                traces.Pop();
-            } else traces.Push(new KeyValuePair<int, int>(rowIndex, colIndex));
-        } else traces.Push(new KeyValuePair<int, int>(rowIndex, colIndex));
+            var newStep = (rowIndex, colIndex);
+            if (!traces.Contains(newStep)) traces.Add(newStep);
+            else traces.Remove(newStep);
+        } else traces.Add((rowIndex, colIndex));
     }
 }
