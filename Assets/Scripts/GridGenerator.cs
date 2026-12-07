@@ -13,37 +13,14 @@ public class GridGenerator : MonoBehaviour
     [SerializeField] protected float cellWidth = 1f;
     [SerializeField] protected float spacing = 1.5f;
     [SerializeField] protected LightTrigger prefab;
-    protected HashSet<(int, int)> traces = new();
+    public static HashSet<(int, int)> traces = new();
     protected LightTrigger[,] lightArrs;
     protected int[,] lightStates;
-    public Button testTrace;
+    public Transform holder;
 
     private void Awake()
     {
         Instance = this;
-    }
-
-    private void OnEnable()
-    {
-        testTrace.onClick.AddListener(() =>
-        {
-            Debug.ClearDeveloperConsole();
-            if (traces.Count == 0)
-            {
-                Debug.Log("Empty traces");
-                return;
-            }
-            //foreach (var trace in traces)
-            //{
-            //    Debug.Log(trace);
-            //}
-            Debug.Log(traces.ElementAt(Random.Range(0, traces.Count)));
-        });
-    }
-
-    private void OnDisable()
-    {
-        testTrace.onClick.RemoveAllListeners();
     }
 
     private void Start()
@@ -73,6 +50,7 @@ public class GridGenerator : MonoBehaviour
                 spawnPos.y = (i - 1) * (cellHeight + spacing) / 2f;
                 spawnPos.x = (j - 1) * (cellWidth + spacing) / 2f;
                 lightArrs[i, j] = Instantiate(prefab, spawnPos, Quaternion.identity);
+                lightArrs[i, j].transform.SetParent(holder);
                 lightArrs[i, j].rowIndex = i;
                 lightArrs[i, j].columnIndex = j;
                 lightStates[i, j] = 1;
