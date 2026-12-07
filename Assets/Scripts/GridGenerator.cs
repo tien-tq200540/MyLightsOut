@@ -60,38 +60,24 @@ public class GridGenerator : MonoBehaviour
 
     public virtual void Press(int rowIndex, int colIndex)
     {
-        lightStates[rowIndex, colIndex] = 1 - lightStates[rowIndex, colIndex];
-        lightArrs[rowIndex, colIndex].TriggerLight();
+        ChangeLightStateAt(rowIndex, colIndex);
 
-        if (rowIndex-1 >= 0)
-        {
-            lightStates[rowIndex-1, colIndex] = 1 - lightStates[rowIndex-1, colIndex];
-            lightArrs[rowIndex - 1, colIndex].TriggerLight();
-        }
+        if (rowIndex - 1 >= 0) ChangeLightStateAt(rowIndex - 1, colIndex);
+        if (rowIndex + 1 < rows) ChangeLightStateAt(rowIndex + 1, colIndex);
+        if (colIndex - 1  >= 0) ChangeLightStateAt(rowIndex, colIndex - 1);
+        if (colIndex + 1 < cols) ChangeLightStateAt(rowIndex, colIndex + 1);
 
-        if (rowIndex + 1 < rows)
-        {
-            lightStates[rowIndex +1, colIndex] = 1 - lightStates[rowIndex + 1, colIndex];
-            lightArrs[rowIndex + 1, colIndex].TriggerLight();
-        }
-
-        if (colIndex - 1  >= 0)
-        {
-            lightStates[rowIndex, colIndex - 1] = 1 - lightStates[rowIndex, colIndex - 1];
-            lightArrs[rowIndex, colIndex - 1].TriggerLight();
-        }
-
-        if (colIndex + 1 < cols)
-        {
-            lightStates[rowIndex, colIndex + 1] = 1 - lightStates[rowIndex, colIndex + 1];
-            lightArrs[rowIndex, colIndex + 1].TriggerLight();
-        }
-
+        var newStep = (rowIndex, colIndex);
         if (traces.Count > 0)
         {
-            var newStep = (rowIndex, colIndex);
             if (!traces.Contains(newStep)) traces.Add(newStep);
             else traces.Remove(newStep);
-        } else traces.Add((rowIndex, colIndex));
+        } else traces.Add(newStep);
+    }
+
+    protected virtual void ChangeLightStateAt(int rowIndex, int colIndex)
+    {
+        lightStates[rowIndex, colIndex] = 1 - lightStates[rowIndex, colIndex];
+        lightArrs[rowIndex, colIndex].TriggerLight();
     }
 }
