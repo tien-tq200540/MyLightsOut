@@ -13,12 +13,12 @@ public class HintButton : MonoBehaviour
             button.onClick.AddListener(() =>
             {
                 Debug.ClearDeveloperConsole();
-                if (GridGenerator.traces.Count == 0)
+                if (GridController.traces.Count == 0)
                 {
                     Debug.Log("Empty traces");
                     return;
                 }
-                Debug.Log(GridGenerator.traces.ElementAt(Random.Range(0, GridGenerator.traces.Count)));
+                Debug.Log(GridController.traces.ElementAt(Random.Range(0, GridController.traces.Count)));
             });
         }
     }

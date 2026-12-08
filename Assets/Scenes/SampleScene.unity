@@ -368,8 +368,9 @@ GameObject:
   m_Component:
   - component: {fileID: 656777951}
   - component: {fileID: 656777952}
+  - component: {fileID: 656777953}
   m_Layer: 0
-  m_Name: GridGenerator
+  m_Name: GridCtrl
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -404,11 +405,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rows: 3
   cols: 5
+  holder: {fileID: 1292779054}
+  gridGenerator: {fileID: 656777953}
+--- !u!114 &656777953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656777950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b157f61eee162a947bb9f8252b7c2df0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   cellHeight: 1
   cellWidth: 1
   spacing: 1.5
   prefab: {fileID: 6904072975279851849, guid: 30af372348bf4d34498260d8345a9bd4, type: 3}
-  holder: {fileID: 1292779054}
 --- !u!1 &733816393
 GameObject:
   m_ObjectHideFlags: 0

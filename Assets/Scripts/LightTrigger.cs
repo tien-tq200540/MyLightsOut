@@ -9,7 +9,7 @@ public class LightTrigger : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        GridGenerator.Instance.Press(rowIndex, columnIndex);
+        GridController.Instance.Press(rowIndex, columnIndex);
     }
 
     public void TriggerLight()
